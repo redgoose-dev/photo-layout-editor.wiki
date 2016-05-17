@@ -11,8 +11,47 @@ API를 통하여 최대한 많은일을 할 수 있도록 많은 메서드들을
 PLE.gridster.shuffle();
 ```
 
-(TODO : API 메서드에 대한설명)
+#### add
+빈 블럭을 하나 만듭니다.
+```
+/**
+ * @param {Object} options
+ * @param {int} options.col 가로 사이즈
+ * @param {int} options.row 세로 사이즈
+ */
+PLE.gridster.add(options);
+```
 
+#### attachImages
+빈 블럭 순서대로 이미지를 붙입니다. 빈 블럭보다 이미지의 수가 많으면 빈 블럭을 만들고 이미지를 붙입니다.  
+배열 형식으로 여러장의 이미지를 넣을 수 있습니다.
+```
+/**
+ * @param {Array} options
+ */
+PLE.gridster.attachImages(images);
+```
+
+#### assignImage
+특정 블럭에 이미지를 붙입니다. 옵션을 통하여 이미지 위치나 사이즈를 조절할 수 있습니다.
+```
+/**
+ * @param {Object} $target
+ * @param {String} image
+ * @param {Object} imageOptions
+ */
+PLE.gridster.assignImage($target, image, imageOptions);
+```
+
+#### changeColor
+블럭의 색상을 변경합니다.
+```
+/**
+ * @param {Object} $target
+ * @param {String} color
+ */
+PLE.gridster.changeBlockColor($target, color);
+```
 
 
 
