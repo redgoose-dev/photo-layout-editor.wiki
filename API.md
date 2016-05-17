@@ -53,6 +53,31 @@ PLE.gridster.assignImage($target, image, imageOptions);
 PLE.gridster.changeBlockColor($target, color);
 ```
 
+#### remove
+블럭을 삭제합니다.
+```
+/**
+ * @param {Object} $target
+ */
+PLE.gridster.remove($target);
+```
+
+#### clearImage
+이미지 붙어있는 블럭을 이미지 삭제합니다.
+```
+/**
+ * @param {Object} $target
+ */
+PLE.gridster.clearImage($target);
+```
+
+
+
+
+
+
+
+
 
 
 ### Side
