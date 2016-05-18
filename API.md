@@ -286,7 +286,7 @@ PLE.api.attach(keys)
 #### getItems
 ```
 /**
- * @param {Boolean} selected
+ * @param {Boolean} selected (true : selected images, false : all images)
  * @return {Array}
  */
 PLE.api.getItems(selected)
