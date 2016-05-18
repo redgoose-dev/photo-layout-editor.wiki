@@ -182,7 +182,7 @@ Gridster 설정값을 가져옵니다.
  * @param {int} packImageOptions.quality 이미지 퀄리티 (0~1)
  * @param {Function} callback
  */
-var pref = PLE.gridster.export(packImageOptions, callback);
+PLE.gridster.export(packImageOptions, callback);
 ```
 PLE의 gridster 데이터를 추출해냅니다.
 
@@ -196,7 +196,7 @@ PLE의 gridster 데이터를 추출해냅니다.
  * @param {String} options.bgColor (#ffffff)
  * @param {Function} callback
  */
-var pref = PLE.gridster.makeImage(options, callback);
+PLE.gridster.makeImage(options, callback);
 ```
 gridster 레이아웃을 토대로 이미지를 만듭니다.
 
