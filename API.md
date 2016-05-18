@@ -47,6 +47,18 @@ PLE.gridster.assignImage($target, image, imageOptions)
 ```
 특정 블럭에 이미지를 붙입니다. 옵션을 통하여 이미지 위치나 사이즈를 조절할 수 있습니다.
 
+__example__
+```
+PLE.gridster.assignImage(
+	$('#gridster').find('li:nth-child(1), li:nth-child(3)'),
+	'apple.jpg',
+	{
+		size: '80px auto',
+		position: '-20px -10px'
+	}
+);
+```
+
 
 #### changeColor
 ```
@@ -187,6 +199,22 @@ PLE.gridster.export(packImageOptions, callback)
 ```
 PLE의 gridster 데이터를 추출해냅니다.
 
+__example__
+```
+// 이미지를 경로 그대로 가져온다
+PLE.gridster.export(null, function(res){
+	log(res);
+});
+
+// 이미지를 base64코드로 변환하여 가져온다.
+PLE.gridster.export({
+	type: 'image/jpeg',
+	quality : 0.5
+}, function(res){
+	log(res);
+});
+```
+
 
 #### makeImage
 ```
@@ -200,6 +228,23 @@ PLE의 gridster 데이터를 추출해냅니다.
 PLE.gridster.makeImage(options, callback)
 ```
 gridster 레이아웃을 토대로 이미지를 만듭니다.
+
+__example__
+```
+// 이미지 만들기 (base64코드로 만들기)
+api.gridster.makeImage({
+	type : 'image/jpeg',
+	quality : 0.75,
+	bgColor : '#ff0000'
+}, function(res){
+	console.log(res);
+});
+
+// 만든 이미지로 페이지에 넣기
+PLE.gridster.makeImage({ type: 'image/png', quality: 0.75, bgColor: '#7e04f2' }, function(res){
+	$('body').append('<img src="' + res + '" />');
+});
+```
 
 
 <p><br/></p>
@@ -292,66 +337,3 @@ PLE.api.attach(keys)
 PLE.api.getItems(selected)
 ```
 이미지의 키를 가져옵니다.
-
-
-<p><br/></p>
-
-
-## Example
-
-```
-var api = window.PLE.api;
-document.getElementById('fooo').addEventListener('click', function(e){
-	$('#gridster li').eq(0)
-
-	// 이미지를 경로 그대로 가져온다
-	api.gridster.export(null, function(res){
-		log(res);
-	});
-
-	// 이미지를 base64코드로 변환하여 가져온다.
-	api.gridster.export({
-		type: 'image/jpeg',
-		quality : 0.5
-	}, function(res){
-		log(res);
-	});
-
-	// 모두 모아져 있는 이미지 만들기
-	api.gridster.makeImage({
-		type : 'image/jpeg',
-		quality : 0.5,
-		bgColor : '#ff0000'
-	}, function(res){
-		log(res);
-	});
-
-	api.gridster.makeImage({ type: 'image/png', quality: 0.1, bgColor: '#7e04f2' }, function(res){
-		$('body').append('<img src="' + res + '" />');
-	});
-
-	api.gridster.assignImage(
-		$('#gridster').find('li:nth-child(1), li:nth-child(3)'),
-		'./images/rg3144.jpg',
-		{
-			size: '80px auto',
-			position: '-20px -10px'
-		}
-	);
-
-	api.side.attach([1,8]);
-
-	api.side.remove([1,2]);
-
-	api.side.select([0,2,3]);
-
-	api.side.unSelect([1,2,4]);
-
-	api.side.toggleSelectAll();
-
-	log(api.side.export());
-});
-document.getElementById('fooo2').addEventListener('click', function(e){
-	api.gridster.unSelect($('#gridster li').eq(2));
-});
-```
