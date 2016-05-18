@@ -25,3 +25,8 @@ webpack을 통하여 빌드하며 빌드를 실행하면 빌드 대기상태가 
 
 ### Build scss to css
 `gulp scss`를 실행하여 빌드하거나 `gulp scss:watch`를 실행하여 빌드 대기상태로 두어 scss가 수정되면 빌드가 되도록 할 수 있습니다.
+
+
+### Component tree
+
+PLE 컴포넌트의 구조에 대하여 소개합니다.
