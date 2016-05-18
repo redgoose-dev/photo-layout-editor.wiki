@@ -273,6 +273,11 @@ PLE.api.side.remove(keys)
 ```
 이미지를 삭제합니다.
 
+__example__
+```
+PLE.api.side.remove([1,2]);
+```
+
 
 #### clear
 ```
